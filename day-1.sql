@@ -49,3 +49,18 @@ SELECT DeptID, MAX(salary) AS maxsalary FROM employees GROUP BY DeptID;
 
 -- [10] find departments having more than 1 employee
 SELECT DeptID, COUNT(*) AS EmployeeCount FROM Employees GROUP BY DeptID HAVING COUNT(*) > 1;
+
+-- [11] display employees whose name start with 'A'.
+SELECT * FROM employees WHERE empname LIKE 'A%';
+
+-- [12] find employees whose salary is between 45000 and 60000
+SELECT * FROM employees WHERE salary BETWEEN 45000 AND 60000;
+
+-- [13] show the department name for each employee(join query)
+SELECT e.empname , d.deptname FROM employees e JOIN department d ON e.deptID = d.deptID;
+
+-- [14] find the number of employees in each department
+SELECT deptID, count(*) AS total_employees FROM employees GROUP BY deptID;
+
+-- [15] display all employees , including those without department(left join)
+SELECT e.empname,d.deptname FROM employees e LEFT JOIN department d ON e.deptID = d.deptID;
